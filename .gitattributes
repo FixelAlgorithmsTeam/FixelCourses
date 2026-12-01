@@ -1,5 +1,7 @@
 # Folders
-**/Assets/* filter=lfs diff=lfs merge=lfs -text
+; **/Assets/* filter=lfs diff=lfs merge=lfs -text
+# Encrypted
+/Assets/*.ast filter=git-crypt diff=git-crypt !merge
 
 # Compressed Files
 *.zip filter=lfs diff=lfs merge=lfs -text
