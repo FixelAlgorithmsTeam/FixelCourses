@@ -1,25 +1,36 @@
-# Fixel Courses - Enable Long Path on Windows Computer
+# Fixel Courses - Enable Long Path Support on Windows
 
 [![](./FixelAlgorithmsLogo.png)](https://fixelalgorithms.gitlab.io)
 
 [![Visitors](https://img.shields.io/badge/Fixel-Algorithms-blue)](https://fixelalgorithms.gitlab.io)
 [![Visitors](https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fgithub.com%2FRoyiAvital%2FStackExchangeCodes&labelColor=%23f47373&countColor=%23555555&style=plastic)](https://github.com/FixelAlgorithmsTeam/FixelCourses) <!-- https://www.visitorbadge.io -->
 
-This guide shows how to enable Long Path Support on Windows (See [Maximum Path Length Limitation](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation)).
+This guide shows how to enable _Long Path Support_ on Windows (See [Maximum Path Length Limitation](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation)).
+
+## Motivation
+
+By default, Windows limits file paths to 260 characters (`MAX_PATH`).  
+Python environments managed by _Conda_ or _MicroMamba_ often create deeply nested package directories that exceed this limit.  
+Enabling _Long Path Support_ prevents installation and runtime errors caused by long file paths.
 
 > [!NOTE]
-> Enabling the feature requires _Admin_ privileges on the system.
+> Enabling the feature requires _Administrator_ privileges on the system.
 
 ## Checking the Long Path Feature Status
 
-In order to check if the feature is enabled do as following:
+In order to check if the feature is enabled follow these steps:
 
-1. Open Windows Terminal  
-   Search for `Terminal` on Windows Menu (_Start_).
-2. PowerShell  
+1. Open _Windows Terminal_  
+   Search for `Terminal` in the Windows _Start_ menu.
+2. _PowerShell_  
    Run the Windows PowerShell Profile (Default in most cases).
-3. Run Registry Query  
-   Run `(Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem").LongPathsEnabled`.  
+3. Run _Registry_ Query  
+   Run the following command:
+
+   ```powershell
+   (Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem").LongPathsEnabled
+   ```
+
    If the answer is `1` the feature is enabled. If the value is `0` the feature must be enabled.
 
 
@@ -32,10 +43,10 @@ In the case above, the feature is disabled.
 
 There are 2 main options to enable the feature:
 
- - Using PowerShell (Recommended).
  - Using Windows Settings.
+ - Using PowerShell (Recommended).
 
-Both will require `Administrator Rights` on the machine.
+Both require _Administrator_ privileges on the machine.
 
 ### Enable Long Path Support by Windows Settings
 
@@ -43,28 +54,39 @@ Both will require `Administrator Rights` on the machine.
 > This method is verified on Windows 11.
 
 1. Open Windows Settings  
-   On Start Menu search for settings.
+   Search for `Settings` in the Windows _Start_ menu.
 2. Advanced  
-   Got to `System -> Advanced`.
-3. Enable Long Path  
-   Turn `Enable long path` to `On`.
+   Go to `System -> Advanced`.
+3. Enable Long Paths  
+   Turn `Enable long paths` to `On`.
 
 ![](https://i.imgur.com/x7pmhAE.png)
 <!-- ![](https://i.postimg.cc/2mxvMzn5/Enable-Long-Path-Windows-Settings.png) -->
 
 ### Enable Long Path Support by Windows PowerShell
 
-1. Open PowerShell as Administrator  
-   On Windows Terminal click a `Right Click` on the PowerShell Profile.  
-   Choose `Run As Adminstrator`.
+1. Open PowerShell as _Administrator_  
+   In Windows Terminal, right click on the PowerShell Profile.  
+   Choose `Run as Administrator`.
 2. Enable Long Path Support  
-   Run the command `New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force`.
-3. Close
-   Close all Windows Terminal sessions.
-3. Verify  
-   Open Windows Terminal in PowerShell profile.
-   Run `(Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem").LongPathsEnabled`.  
-   The return value should be `1`. 
+   Run the following command:
+
+   ```powershell
+   New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force
+   ```
+
+3. Close  
+   Close all Windows Terminal sessions.  
+   This step verifies the next step does not use _Administrator_ privileges.
+4. Verify  
+   Open Windows Terminal in the PowerShell profile.  
+   Run the following command:
+
+   ```powershell
+   (Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem").LongPathsEnabled
+   ```
+
+   The return value should be `1`.
 
 ![](https://i.imgur.com/EhwBsDm.png)
 <!-- ![](https://i.postimg.cc/QtFcNKW4/Run-As-Admin.png) -->
