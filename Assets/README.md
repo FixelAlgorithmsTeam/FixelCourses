@@ -57,7 +57,7 @@ Remarks:
 
  - The [Alejandro Ortiz - `git-crypt-windows-builds`](https://github.com/ja-ortiz-uniandes/git-crypt-windows-builds) repository supplies `git-exe` for Windows.
  - On Git Fork: Copy `git-crypt.exe` to `AppData\Local\Fork\gitInstance\x.y.z\mingw64\bin`.
- - On SmartGit: Copy `git-crypt.exe` to `TBD`.
+ - On SmartGit: Copy `git-crypt.exe` to `SmartGit\git\mingw64\bin`.
 
 ### Clones
 

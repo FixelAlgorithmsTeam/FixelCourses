@@ -15,6 +15,9 @@ Archive/*
 **/wandb/*
 **/TrainLog/*
 
+# Assets
+FixelCoursesKey.key
+
 # Data
 *.csv
 *.parquet
