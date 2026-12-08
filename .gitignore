@@ -84,10 +84,10 @@ IMDBReviews*.*
 *.env
 
 # Royi
-AGENTS.md
-CHANGELOG.md
-PROMPTS.md
-TODO.md
+/AGENTS.md
+/CHANGELOG.md
+/PROMPTS.md
+/TODO.md
 
 # TensorBoard
 *tfevents*
