@@ -43,6 +43,8 @@ This file is a curated list of resources related to the course.
  - [CalmCode](https://calmcode.io) - Code. Simply. Clearly. Calmly. Video tutorials for modern ideas and open source tools. 
  - [The Algorithms - Python](https://github.com/TheAlgorithms/Python) - **Reference** implementation of many algorithms in Python.
  - [Python `f String` Cheat Sheets](https://fstring.help/cheat), [Python `f String` Format Guesser](https://www.pythonmorsels.com/format).
+ - [Patrick Loeber - NumPy Crash Course](https://www.youtube.com/watch?v=9JUAPgtkKpI).
+ - [Patrick Loeber - Deep Learning With PyTorch](https://www.youtube.com/watch?v=c36lUUr864M).
 
 ### Scientific Python
 
@@ -267,6 +269,7 @@ This file is a curated list of resources related to the course.
  - [University of Freiburg - Pattern Recognition and Image Processing](https://lmb.informatik.uni-freiburg.de/resources/datasets) - Segmentation, Image Sequences, Texture, Optical Flow, Hand Gestures, etc...
  - [UC Irvine Machine Learning Repository](https://archive.ics.uci.edu) - A collection of 682 databases classified by domains.
  - [Dataset Ninja](https://datasetninja.com) - Curated Dataset Datasets for Computer Vision.
+ - [Kaggle: Larxel - Dataset](https://www.kaggle.com/andrewmvd/datasets).
 
 
 ## Miscellaneous
