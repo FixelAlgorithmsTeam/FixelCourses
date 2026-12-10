@@ -86,7 +86,10 @@ This guide is composed of the following high level steps:
 1. `PythonMamba` Folder  
    Create a folder for the _MicroMamba_ environment.  
    It is suggested to create it in `C:\Users\<UserName>\PythonMamba`.  
-   Yet it may be created anywhere, as long as all paths are adjusted accordingly.
+   Yet it may be created anywhere, as long as all paths are adjusted accordingly.  
+   **The folder path must contain only English letters, digits and `_`, `-` or `.` (No spaces)**.  
+   If the user name contains spaces or non English characters, use a different folder, e.g. `C:\PythonMamba`.  
+   The `PythonMamba.ps1` script stops with an error on an invalid path.
 2. Download MicroMamba  
     - Go to [MicroMamba Releases repository](https://github.com/mamba-org/micromamba-releases).  
     - Locate the latest release on the [Release Pages](https://github.com/mamba-org/micromamba-releases/releases).
